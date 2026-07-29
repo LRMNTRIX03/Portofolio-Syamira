@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f6f4ef;
+  --ink: #131210;
+  --graphite: #4a4844;
+  --hairline: #d9d6ce;
+  --stone: #8a8880;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-graphite: var(--graphite);
+  --color-hairline: var(--hairline);
+  --color-stone: var(--stone);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body), sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-display), serif;
+}
+
+/* Scroll-reveal: elements start slightly lowered and transparent,
+   then settle into place once useScrollReveal marks them visible. */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Catalog photography sits in grayscale by default and resolves to
+   full tone on hover/focus — the one deliberate "color" moment on the page. */
+.mono-reveal {
+  filter: grayscale(1) contrast(1.05);
+  transition: filter 0.6s ease;
+}
+
+.group:hover .mono-reveal,
+.group:focus-visible .mono-reveal {
+  filter: grayscale(0) contrast(1);
+}
+
+/* Custom scrollbar kept quiet and monochrome */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--paper);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--stone);
+  border-radius: 999px;
+  border: 2px solid var(--paper);
+}
