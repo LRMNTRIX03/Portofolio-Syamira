@@ -7,7 +7,7 @@ export const profile: Profile = {
   name: "Syamira Layna",
   title: "Fashion Designer | Fashion Stylist ",
   tagline: "Timeless by Design, Adaptive by Nature.",
-  bio: "Syamira Layna adalah desainer mode berbasis di Jakarta yang berfokus pada tailoring arsitektural dan palet monokrom. Setiap koleksi dimulai dari satu pertanyaan tentang bentuk tubuh, dikerjakan lewat draping tangan sebelum menyentuh mesin jahit.",
+  bio: "Fresh Graduate in Fashion and Textile Craft passionate about fashion design and styling with a focus on timeless and modest fashion. Combining creativity, attention to detail, and adaptability to create refined, functional, and meaningful fashion experiences while continuously exploring innovative design concepts.",
   portrait: {
     src: "/assets/img/profile/syamira_fot.jpeg",
     alt: "Syamira",
