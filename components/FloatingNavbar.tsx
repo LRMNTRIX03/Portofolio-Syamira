@@ -6,9 +6,9 @@ import { useActiveSection } from "@/hooks/useActiveSection";
 import { usePastScrollThreshold } from "@/hooks/useScrollPosition";
 
 const LINKS = [
-  { id: "hero", label: "Beranda" },
-  { id: "education", label: "Riwayat" },
-  { id: "projects", label: "Katalog" },
+  { id: "hero", label: "Home" },
+  { id: "education", label: "Experience & Education" },
+  { id: "projects", label: "Projects Catalog" },
 ];
 
 export function FloatingNavbar({ profile }: { profile: Profile }) {
