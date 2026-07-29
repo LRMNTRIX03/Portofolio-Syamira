@@ -119,7 +119,7 @@ export function FloatingNavbar({ profile }: { profile: Profile }) {
                 rel="noopener noreferrer"
                 className="block w-full rounded-full bg-ink px-4 py-2 text-center text-xs tracking-[0.15em] text-paper"
               >
-                LIHAT CV
+                SEE CV
               </a>
             </li>
           </ul>

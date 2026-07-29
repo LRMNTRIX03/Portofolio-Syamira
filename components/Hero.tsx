@@ -54,14 +54,14 @@ export function Hero({ profile }: { profile: Profile }) {
             rel="noopener noreferrer"
             className="inline-flex h-12 items-center justify-center border border-ink px-7 text-sm tracking-[0.15em] text-ink transition-colors hover:bg-ink hover:text-paper"
           >
-            LIHAT CV
+            SEE CV
           </a>
           <button
             type="button"
             onClick={handleViewProjects}
             className="inline-flex h-12 items-center justify-center gap-2 bg-ink px-7 text-sm tracking-[0.15em] text-paper transition-colors hover:bg-graphite"
           >
-            LIHAT PROJECT
+            SEE PROJECT
             <span aria-hidden="true" className="translate-y-px">
               ↓
             </span>
