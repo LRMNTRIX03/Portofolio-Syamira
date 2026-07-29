@@ -1,7 +1,7 @@
 
 import { EducationEntry, ExperienceEntry, Profile, Project } from "@/types/portfolio";
 
-import { FaInstagram } from "react-icons/fa";
+
 
 export const profile: Profile = {
   name: "Syamira Layna",
@@ -19,7 +19,7 @@ export const profile: Profile = {
   tag_box:[
     {
       "Icon" : "Instagram",
-      "url" : "https://www.instagram.com/syamiralayna/",
+      "url" : "https://www.instagram.com/syamiralyna/",
       "name" : "syamiralayna"
     },
     {
