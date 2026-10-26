@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
 
@@ -28,15 +28,12 @@ export function useScrollReveal<T extends HTMLElement>({
     const node = ref.current;
     if (!node) return;
 
-    // Respect users who don't want motion — just show content immediately.
+    // Respect users who do not want motion - show content immediately.
     const prefersReducedMotion =
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    if (prefersReducedMotion) {
-      setIsVisible(true);
-      return;
-    }
+    if (prefersReducedMotion) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -56,3 +53,4 @@ export function useScrollReveal<T extends HTMLElement>({
 
   return { ref, isVisible };
 }
+

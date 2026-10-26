@@ -1,6 +1,6 @@
-# Portofolio — Syamira Layna (Fashion Designer)
+# Portofolio - Syamira Layna
 
-Website portofolio satu halaman untuk desainer mode, dibangun dengan Next.js (App Router) + TypeScript + Tailwind CSS v4. Palet monokrom, tipografi editorial (Fraunces + Inter), dan interaksi ala lookbook mode.
+Website portofolio satu halaman untuk fashion designer & stylist, dibangun dengan Next.js (App Router) + TypeScript + Tailwind CSS v4. Palet monokrom, tipografi editorial (Fraunces + Inter), dan pengalaman lookbook yang diarahkan untuk recruiter.
 
 ## Menjalankan proyek
 
@@ -11,54 +11,87 @@ npm run dev
 
 Buka http://localhost:3000
 
-Untuk build produksi:
+Build produksi:
 
 ```bash
 npm run build
 npm run start
 ```
 
-> Catatan: font Fraunces & Inter diambil dari Google Fonts saat build (`next/font/google`). Pastikan koneksi internet aktif saat `npm run dev` / `npm run build`.
+> Font Fraunces & Inter diambil dari Google Fonts saat build (`next/font/google`). Pastikan koneksi internet aktif saat `npm run dev` / `npm run build`.
 
 ## Struktur proyek
 
 ```
 app/
-  layout.tsx        # font + metadata global
-  globals.css        # design tokens (warna, tipografi), animasi reveal
-  page.tsx            # merangkai seluruh section jadi satu halaman
+  layout.tsx              # font, metadata, viewport
+  globals.css             # design tokens, reveal, marquee, scrollbar
+  page.tsx                # merangkai seluruh section
 components/
-  Hero.tsx                # hero: foto, deskripsi diri, tombol CV & Lihat Project
-  EducationExperience.tsx # section pendidikan & pengalaman kerja
-  ProjectsCatalog.tsx     # grid katalog project + state modal aktif
-  ProjectCard.tsx         # satu kartu project (hover: grayscale → warna asli)
-  ProjectModal.tsx         # popup carousel saat project diklik
-  BackToTopButton.tsx      # tombol kembali ke atas, muncul setelah scroll
-  Spine.tsx                # label vertikal di tepi kiri (elemen signature)
-  Reveal.tsx                # wrapper animasi "muncul saat discroll"
+  Hero.tsx                # hero editorial, statistik, social links, ticker
+  About.tsx               # profil, long bio, capabilities
+  EducationExperience.tsx # experience, organizations, education, certifications
+  ProjectsCatalog.tsx     # filter kategori + grid project
+  ProjectCard.tsx         # kartu project dengan cover dari PDF
+  ProjectModal.tsx        # case study: PDF slice viewer + detail + navigasi
+  PdfPageViewer.tsx       # render halaman PDF dengan PDF.js
+  Recognition.tsx         # achievements & portfolio deck CTA
+  Contact.tsx             # CTA kontak, email, telepon, social
+  FloatingNavbar.tsx      # navigasi utama
+  Spine.tsx               # label vertikal di tepi kiri
   Footer.tsx
+  BackToTopButton.tsx
+  Reveal.tsx
 hooks/
-  useScrollReveal.ts    # IntersectionObserver — trigger animasi saat elemen masuk viewport
-  useScrollPosition.ts   # deteksi posisi scroll untuk tombol back-to-top
-  useLockBodyScroll.ts   # kunci scroll body saat modal terbuka
-  useCarousel.ts          # state carousel (index, next, prev, goTo) + navigasi keyboard
+  useScrollReveal.ts
+  useScrollPosition.ts
+  useLockBodyScroll.ts
+  useCarousel.ts
+  useActiveSection.ts
 data/
-  portfolio.ts   # SEMUA konten (profil, pendidikan, pengalaman, project) — edit di sini
+  portfolio.ts            # SEMUA konten (profil, skill, resume, project)
 types/
-  portfolio.ts   # tipe data TypeScript untuk konten di atas
+  portfolio.ts            # tipe data TypeScript
+scripts/
+  build-portfolio-pdf-assets.mjs # slicing 32-page master PDF
+public/
+  assets/pdf/cv/           # CV + master portfolio PDF
+  assets/pdf/projects/     # PDF slice per project
+  assets/pdf/projects/covers/ # cover WebP hasil render PDF
+  vendor/pdf.worker.min.mjs # worker PDF.js
 ```
 
-## Yang perlu diganti dengan konten asli
+## PDF slicing
 
-1. **`data/portfolio.ts`** — ganti nama, bio, riwayat pendidikan/pengalaman, dan daftar project sesuai data desainer yang sebenarnya.
-2. **Foto** — gambar saat ini memakai placeholder dari `picsum.photos` (foto pribadi maupun katalog project). Ganti `src` di `data/portfolio.ts` dengan foto asli, misalnya:
-   - Simpan foto di `public/images/...` lalu gunakan path lokal (`/images/nama-file.jpg`), atau
-   - Gunakan URL dari layanan hosting gambar lain (tambahkan hostname-nya ke `next.config.ts` → `images.remotePatterns`).
-3. **CV** — tombol "LIHAT CV" mengarah ke `/cv.pdf`. Taruh file PDF CV asli di folder `public/` dengan nama `cv.pdf` (atau ubah `cvHref` di `data/portfolio.ts`).
+Halaman project di website diambil dari master portfolio 32 halaman (`public/assets/pdf/cv/Syamira Layna_Fashion Portofolio.pdf`) menggunakan `pdf-lib` + `pdfjs-dist`.
 
-## Interaksi yang sudah dibangun
+Untuk setiap project, script `scripts/build-portfolio-pdf-assets.mjs`:
 
-- **Scroll reveal** — setiap section & kartu project baru "muncul" (fade + slide up) ketika discroll ke area tersebut, memakai `useScrollReveal` + `IntersectionObserver`. Menghormati preferensi `prefers-reduced-motion`.
-- **Tombol "Lihat Project"** — scroll halus ke bagian katalog.
-- **Klik kartu project** — membuka popup carousel (`ProjectModal`) berisi galeri foto project, deskripsi, material, dan navigasi ke project sebelumnya/berikutnya. Bisa ditutup dengan tombol ✕, klik di luar modal, atau tombol `Esc`. Panah kiri/kanan keyboard menggerakkan carousel.
-- **Back to top** — muncul mengambang di kanan bawah setelah scroll melewati ambang tertentu.
+1. Merender halaman sumber yang relevan ke gambar 1800px.
+2. Menyusun PDF slice baru yang ringan (hanya halaman project tersebut) dengan `pdf-lib`.
+3. Membuat cover WebP untuk kartu project.
+
+Jalankan ulang setelah master PDF berubah:
+
+```bash
+npm run pdf:build
+```
+
+Pemetaan halaman project ada di `projects` dalam script tersebut dan di `project.pdf.sourcePages` pada `data/portfolio.ts`.
+
+Saat modal dibuka, `PdfPageViewer` memuat PDF slice lewat `pdfjs-dist` dan merender halaman aktif ke canvas. Dokumen di-cache per file, jadi berpindah halaman tidak mengunduh ulang PDF. Worker PDF.js disajikan dari `public/vendor/pdf.worker.min.mjs`.
+
+## Mengubah konten
+
+- Edit `data/portfolio.ts` untuk profil, skill, pendidikan, pengalaman, sertifikasi, achievement, dan project.
+- Setiap project memiliki `pdf.file`, `pdf.pages`, `pdf.cover`, dan `pdf.sourcePages`.
+- Ganti foto profil di `public/assets/img/profile/` lalu sesuaikan `profile.portrait.src`.
+- CV mengarah ke `profile.cvHref`; master portfolio ke `profile.portfolioHref`.
+
+## Interaksi & aksesibilitas
+
+- Scroll reveal dengan `IntersectionObserver`, menghormati `prefers-reduced-motion`.
+- Filter project berdasarkan kategori.
+- Modal project: navigasi halaman PDF, panah keyboard, fokus terperangkap di dialog, Escape untuk menutup, body scroll dikunci.
+- Gambar project monokrom dan resolve ke warna saat hover/focus.
+- Ticker hero dan animasi dimatikan otomatis untuk pengguna yang mengurangi gerakan.

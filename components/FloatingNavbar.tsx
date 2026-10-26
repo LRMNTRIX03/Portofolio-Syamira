@@ -7,13 +7,17 @@ import { usePastScrollThreshold } from "@/hooks/useScrollPosition";
 
 const LINKS = [
   { id: "hero", label: "Home" },
-  { id: "education", label: "Experience & Education" },
-  { id: "projects", label: "Projects Catalog" },
+  { id: "about", label: "About" },
+  { id: "resume", label: "Résumé" },
+  { id: "projects", label: "Work" },
+  { id: "contact", label: "Contact" },
 ];
+
+const SECTION_IDS = LINKS.map((link) => link.id);
 
 export function FloatingNavbar({ profile }: { profile: Profile }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const activeId = useActiveSection(LINKS.map((link) => link.id));
+  const activeId = useActiveSection(SECTION_IDS);
   const scrolled = usePastScrollThreshold(40);
 
   const handleNavigate = (id: string) => {
@@ -24,36 +28,35 @@ export function FloatingNavbar({ profile }: { profile: Profile }) {
   return (
     <div className="fixed inset-x-0 top-4 z-40 flex justify-center px-4 sm:top-6">
       <nav
-        className={`w-full max-w-md rounded-md border border-hairline bg-paper/90 backdrop-blur transition-shadow duration-300 sm:max-w-xl ${
-          scrolled ? "shadow-[0_4px_20px_-6px_rgba(19,18,16,0.18)]" : "shadow-none"
+        className={`w-full max-w-2xl border bg-paper/90 backdrop-blur transition-shadow duration-300 ${
+          scrolled ? "border-hairline shadow-[0_8px_30px_-12px_rgba(19,18,16,0.22)]" : "border-hairline/70 shadow-none"
         }`}
-        aria-label="Navigasi utama"
+        aria-label="Main navigation"
       >
         <div className="flex items-center justify-between gap-2 px-3 py-2 sm:px-4">
           <button
             type="button"
             onClick={() => handleNavigate("hero")}
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-ink font-display text-sm text-ink"
-            aria-label={`${profile.name} — ke beranda`}
+            className="flex h-9 w-9 shrink-0 items-center justify-center border border-ink font-display text-sm text-ink transition-colors hover:bg-ink hover:text-paper"
+            aria-label={`${profile.name} — back to top`}
           >
             SL
           </button>
 
-          {/* Desktop / tablet: inline links */}
-          <ul className="hidden items-center gap-1 sm:flex">
+          <ul className="hidden items-center gap-0.5 sm:flex">
             {LINKS.map((link) => (
               <li key={link.id}>
                 <button
                   type="button"
                   onClick={() => handleNavigate(link.id)}
                   aria-current={activeId === link.id ? "true" : undefined}
-                  className={`rounded-sm px-4 py-2 text-xs tracking-[0.15em] transition-colors ${
+                  className={`px-3 py-2 text-[9px] uppercase tracking-[0.16em] transition-colors ${
                     activeId === link.id
                       ? "bg-ink text-paper"
-                      : "text-graphite hover:text-ink"
+                      : "text-graphite hover:bg-hairline/50 hover:text-ink"
                   }`}
                 >
-                  {link.label.toUpperCase()}
+                  {link.label}
                 </button>
               </li>
             ))}
@@ -63,18 +66,17 @@ export function FloatingNavbar({ profile }: { profile: Profile }) {
             href={profile.cvHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden shrink-0 items-center rounded-full bg-ink px-4 py-2 text-xs tracking-[0.15em] text-paper transition-colors hover:bg-graphite sm:inline-flex"
+            className="hidden h-9 shrink-0 items-center border border-ink bg-ink px-3 text-[9px] tracking-[0.16em] text-paper transition-colors hover:bg-graphite sm:inline-flex"
           >
-            CV
+            CV ↗
           </a>
 
-          {/* Mobile: hamburger toggle */}
           <button
             type="button"
             onClick={() => setMenuOpen((open) => !open)}
             aria-expanded={menuOpen}
-            aria-label="Buka menu navigasi"
-            className="flex h-9 w-9 shrink-0 flex-col items-center justify-center gap-1.5 rounded-full border border-hairline sm:hidden"
+            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            className="flex h-9 w-9 shrink-0 flex-col items-center justify-center gap-1.5 border border-hairline sm:hidden"
           >
             <span
               className={`h-px w-4 bg-ink transition-transform duration-300 ${
@@ -89,10 +91,9 @@ export function FloatingNavbar({ profile }: { profile: Profile }) {
           </button>
         </div>
 
-        {/* Mobile dropdown panel */}
         <div
           className={`overflow-hidden transition-all duration-300 sm:hidden ${
-            menuOpen ? "max-h-64 border-t border-hairline" : "max-h-0"
+            menuOpen ? "max-h-80 border-t border-hairline" : "max-h-0"
           }`}
         >
           <ul className="flex flex-col px-3 py-2">
@@ -102,13 +103,13 @@ export function FloatingNavbar({ profile }: { profile: Profile }) {
                   type="button"
                   onClick={() => handleNavigate(link.id)}
                   aria-current={activeId === link.id ? "true" : undefined}
-                  className={`w-full rounded-full px-4 py-2 text-left text-xs tracking-[0.15em] transition-colors ${
+                  className={`w-full px-4 py-2.5 text-left text-[10px] uppercase tracking-[0.16em] transition-colors ${
                     activeId === link.id
                       ? "bg-ink text-paper"
-                      : "text-graphite hover:text-ink"
+                      : "text-graphite hover:bg-hairline/50 hover:text-ink"
                   }`}
                 >
-                  {link.label.toUpperCase()}
+                  {link.label}
                 </button>
               </li>
             ))}
@@ -117,9 +118,9 @@ export function FloatingNavbar({ profile }: { profile: Profile }) {
                 href={profile.cvHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block w-full rounded-full bg-ink px-4 py-2 text-center text-xs tracking-[0.15em] text-paper"
+                className="block w-full bg-ink px-4 py-2.5 text-center text-[10px] tracking-[0.16em] text-paper"
               >
-                SEE CV
+                DOWNLOAD CV ↗
               </a>
             </li>
           </ul>

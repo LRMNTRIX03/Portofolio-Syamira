@@ -1,7 +1,10 @@
 const SECTIONS = [
-  { id: "hero", label: "Profil" },
-  { id: "education", label: "Riwayat" },
-  { id: "projects", label: "Katalog" },
+  { id: "hero", label: "Profile" },
+  { id: "about", label: "Capabilities" },
+  { id: "resume", label: "Résumé" },
+  { id: "projects", label: "Selected work" },
+  { id: "recognition", label: "Recognition" },
+  { id: "contact", label: "Contact" },
 ];
 
 /**
@@ -10,37 +13,36 @@ const SECTIONS = [
  */
 export function Spine() {
   return (
-    <aside
-      className="fixed left-0 top-0 z-30 hidden h-full w-12 flex-col items-center justify-between border-r border-hairline py-8 lg:flex"
-      aria-hidden="true"
-    >
-      <span
-        className="font-display text-xs tracking-[0.35em] text-graphite"
+    <aside className="fixed left-0 top-0 z-30 hidden h-full w-12 flex-col items-center justify-between border-r border-hairline py-8 lg:flex">
+      <a
+        href="#hero"
+        className="font-display text-xs tracking-[0.35em] text-graphite transition-colors hover:text-ink"
         style={{ writingMode: "vertical-rl" }}
       >
         SYAMIRA LAYNA
-      </span>
+      </a>
 
-      <nav className="flex flex-col items-center gap-6">
-        {SECTIONS.map((section, i) => (
+      <nav className="flex flex-col items-center gap-4" aria-label="Section shortcuts">
+        {SECTIONS.map((section, index) => (
           <a
             key={section.id}
             href={`#${section.id}`}
-            className="group flex flex-col items-center gap-2 text-stone transition-colors hover:text-ink"
+            aria-label={`${String(index + 1).padStart(2, "0")} — ${section.label}`}
+            className="group flex flex-col items-center gap-1.5 text-stone transition-colors hover:text-ink"
           >
-            <span className="h-6 w-px bg-hairline transition-colors group-hover:bg-ink" />
+            <span className="h-4 w-px bg-hairline transition-colors group-hover:bg-ink" />
             <span
-              className="text-[10px] tracking-[0.2em] text-stone transition-colors group-hover:text-ink"
+              className="text-[9px] tracking-[0.2em] text-stone transition-colors group-hover:text-ink"
               style={{ writingMode: "vertical-rl" }}
             >
-              {String(i + 1).padStart(2, "0")}
+              {String(index + 1).padStart(2, "0")}
             </span>
           </a>
         ))}
       </nav>
 
       <span
-        className="text-[10px] tracking-[0.3em] text-stone"
+        className="text-[9px] tracking-[0.3em] text-stone"
         style={{ writingMode: "vertical-rl" }}
       >
         INDEX
